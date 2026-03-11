@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+
+// 1
+let word_lengths = {"apple": 5, "banana": 6, "cherry": 6, "date": 4}
+
+let m=0;
+for ( let k in word_lengths ){
+
+if( word_lengths[k]>m){
+
+    m=word_lengths[k]
+}
+}
+console.log(m)
+for( let i in word_lengths){
+if( word_lengths[i]==m){
+
+    console.log(i)
+}
+
+}
+
+// 3
+
+let favorite_movies={  "MovieA":1995, "MovieB":2005, "MovieC":1987 }
+
+for (let movie in favorite_movies ){
+
+
+    if (favorite_movies[movie]<2000){
+
+        console.log(movie);
+    }
+}
+
+// 4
+
+let sales_data = { "January": {"ProductA": 100, "ProductB": 200,
+"ProductC": 150}, "February": {"ProductA": 120, "ProductB": 220,
+"ProductC": 170} }
+
+let total_sales={}
+for( let month in sales_data ){
+console.log(month);
+for ( let prd in sales_data[month]){
+if(!total_sales.hasOwnProperty(prd)){
+
+total_sales[prd]=sales_data[month][prd]
+}
+else{
+total_sales[prd]=total_sales[prd]+sales_data[month][prd]
+
+}
+}
+}
+console.log(total_sales);
+
+// 5
+
+let exam_passed = ["Alice", "Bob", "Charlie", "David"]
+let project_passed = ["Charlie", "David", "Eve", "Frank"]
+
+for ( let i of exam_passed){
+
+if( project_passed.includes(i)){
+console.log(i)
+
+}
+
+}
+
+// 6
+
+let n =5;
+let num={}
+for( let i=1; i<=n; i++){
+num[i]=i*i
+}
+
+console.log(num);
+
+
+// 7
+
+let d1 = {'a': 100, 'b': 200, 'c':300}
+let d2 = {'a': 300, 'b': 200, 'd':400}
+
+let d3={}
+
+for( let key in d1){
+
+    d3[key]=d1[key]
+
+}
+
+for( let key1 in d2){
+if( !d3.hasOwnProperty(key1)){
+d3[key1]=d2[key1]
+
+}
+else{
+
+    d3[key1]=d3[key1]+d2[key1]
+}
+
+}
+
+console.log(d3)
+
+// 8
+
+let string='DreamerInfotech'
+
+let result={}
+
+for( let letter of string ){
+
+if ( result[letter] ){
+
+result[letter]=result[letter] + 1;
+
+}
+
+else{
+
+    result[letter]=1;
+}
+
+}
+
+console.log(result);
+
+
+
+
+    </script>
+</body>
+</html>

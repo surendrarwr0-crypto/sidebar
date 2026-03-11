@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASSIGNMENT -3 Python String</title>
+</head>
+<body>
+    
+
+<script>
+
+
+// task 1
+// Write a Python program  to reverse a given string.
+// Input: Hello, World
+// Output: dlroW ,olleH
+
+let reverseString="Hello, World";
+
+// document.write( reverseString.length);
+document.write( reverseString.split("").reverse().join("") + "<br>" );
+
+
+// task 2
+// Write a Python function that counts the number of vowels and consonants in a string.
+
+let vowelsConsonants= "Expression Substitution"; 
+
+let vowels="aeiouAEIOU"
+
+let consonants="bcdfghjklmnpqrstvwxyzBCDFGHJKLMNPQRSTVWXYZ"
+
+let vowelsCount=0;
+let consonantsCount=0;
+
+for( let i of vowelsConsonants ){
+
+if(vowels.includes(i)  ){
+
+    console.log(i);   
+    vowelsCount++;    
+}
+}
+
+for (let a of vowelsConsonants){
+
+    if( consonants.includes(a) )  { 
+
+    console.log(a);
+    consonantsCount++;
+    
+ }
+}
+
+console.log("Vowels count:", vowelsCount);
+console.log("Consonants count:", consonantsCount);
+
+// task 3
+// Write a Python function to find the longest word in a string.
+// Input: "The quick brown fox"
+// Output: "quick"
+
+let s="The quick brown box "
+
+let words=s.split(" ");
+let m=0;
+let word ="";
+for ( let k of words){
+if(k.length>m){
+
+    m=k.length
+    word=k;
+}
+
+}
+console.log( "word", word , " length", m );
+
+// task 4
+// Write a Python function to compress a string by replacing repeated characters with their count.
+// input: "aaabbbbccc"
+// # Output: "a3b4c3"
+
+function compressString(str) {
+  let result = "";
+  let count = 1;
+
+  for (let i = 0; i < str.length; i++) {
+
+    if (str[i] === str[i + 1]) {
+      count++;
+    } else {
+      result = result + str[i] + count;
+      count = 1;
+    }
+
+  }
+
+  return result;
+}
+
+console.log(compressString("aaabbbbccc"));
+
+
+
+// task 5
+// Write a program to find the first and last occurrence of the letter "o" and character "," in the string "Hello, World".
+
+let aString="Hello, World";
+
+let firstO=aString.indexOf("o");
+
+let last0=aString.lastIndexOf("o");
+
+let comma=aString.indexOf(",");
+
+console.log("First 'o' at index:", firstO);
+console.log("last 'o' at index:", last0);
+console.log("Comma ',' at index:", comma);
+
+// task 6
+
+// Write a program to find the last position of a substring "Emma" in the string
+// "Emma is a data scientist who knows Python. Emma works at google".
+
+let sentence6="Emma is a data scientist who knows Python. Emma works at google"
+
+let lastPos=sentence6.lastIndexOf("Emma");
+
+console.log("last position of Emma"  +  lastPos);
+
+// task 7
+// Write a Python program to get a string from a given string where all occurrences of its first char have been changed to "@", except the first char itself.
+// Input: “python programming performs major role in DA”
+// Output: “python @rogramming @erforms major role in DA”
+
+let sentence7= "python programming performs major role in DA";
+
+let firstChar=sentence7[0];
+
+let result2=firstChar+sentence7.slice(1).replaceAll(firstChar, "@");
+
+console.log(result2);
+
+
+// task 8
+// Write a Python function to compress a string by replacing repeated characters with their count.
+// input: "aaabbbbccc"
+// # Output: "a3b4c3"
+
+
+   let str="aaabbbbccc"
+    let newstring=""
+    for (let i of str ){
+        let count=0      
+       
+         if(!newstring.includes(i)){
+             for (let k of str){
+            if(k==i){
+                count++
+            }
+        }
+            newstring=newstring+i+count
+        }
+    }
+    console.log(newstring)
+
+
+
+
+
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,71 @@
+
+*{
+    padding: 0;
+    margin: 0;
+    font-family: caliberi;
+}
+
+.gameContainer{
+
+    margin-top: 200px;
+    background-color: bisque;
+    width: 30%;
+    height: max-content;
+     border-radius: 25px;
+     padding: 50px 50px;
+     margin: auto;
+     margin-top: 200px;
+     text-align: center;
+     box-shadow: 1px 1px 5px 5px black;
+}
+h1{
+    padding-bottom: 20px;
+}
+
+.chooseMove{
+    padding-bottom: 15px;
+    font-size: 30px;
+}
+
+.rock{
+    font-size: 40px;
+    object-fit: contain;
+    border-radius: 10px;
+    border: none;
+    background-color: red;
+}
+
+.paper{
+     font-size: 40px;
+    object-fit: contain;
+    border-radius: 10px;
+    border: none;
+    background-color: royalblue;
+    margin-left: 30px;
+}
+
+.scissors{
+  font-size: 40px;
+    object-fit: contain;
+    border-radius: 10px;
+    border: none;
+    background-color: green;
+    margin-left: 30px;
+}
+
+.scores{
+    padding: 30px 0px;
+    font-size: 20px;
+}
+
+.userScore{
+
+    padding-right: 30px;
+}
+
+.result{
+  
+    padding-top: 20px;   
+    margin: auto;
+    font-size: 20px;
+}

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+<script>
+
+// "hello"
+// `JavaScript`
+// '123'
+
+let name="surendra";
+console.log(name);
+
+let age="25";
+let msg = `My age is ${age}`;
+console.log(msg);
+
+let str="JavaScript";
+console.log(str[0]);
+console.log(str[4]);
+
+
+let word="Hello World";
+console.log(word.length);
+
+console.log(word.toLowerCase());
+console.log(word.toUpperCase());
+
+let c= "  hi ";
+console.log(c.trim());
+console.log(c.trimStart());
+console.log(c.trimEnd());
+
+let d="JavaScript";
+console.log(d.slice(0,4));
+console.log(d.slice(4) );
+
+console.log(d.substring(0,4) );
+
+let e=" I love JS ";
+
+console.log(e.replace("JS" , "JavaScript"));
+
+let f= "hi hi hi";
+console.log(f.replaceAll("hi" , "hello" ));
+
+let g="JavaScript";
+console.log(g.includes("Script"));
+console.log(g.startsWith("Java"));
+console.log(g.endsWith("ipt"));
+
+let h="Hello World";
+console.log(h.indexOf("o"));
+console.log(h.lastIndexOf("o"));
+console.log(h.charAt(1));
+
+let i="a,b,c ";
+console.log(i.split(","));
+
+let x="Hello";
+let y="World";
+console.log(x.concat(" ", y));
+console.log("Hi ".repeat(3));
+
+let myname="Surendra";
+
+for(let ch of myname ){
+
+    console.log(ch);
+
+}
+
+console.log("a" <"b" );
+console.log("apple" > "banana");
+
+let message = "He said \"Hello\"";
+console.log(message);
+
+let stri="javastring";
+let count=0;
+
+for(let ch of stri ){
+
+    if("aeiou".includes(ch)){
+        count++
+    }
+
+}
+console.log(count);
+
+
+let s="hello";
+let rev=s.split("").reverse().join("");
+console.log(rev);
+
+
+
+
+
+</script>
+
+    
+</body>
+</html>

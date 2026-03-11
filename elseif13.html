@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <!-- task 1 -->
+<input type="number" placeholder="Enter a Number" id="inputNumber">
+<button onclick="checkWeird()">Submit</button>
+<h3 id="weirdResult"></h3>
+
+<!-- task 2 -->
+
+<input type="number" placeholder="Enter marks" id="inputMarks">
+<button onclick="gradeChecker()">Submit</button>
+<h3 id="gradeResult"></h3>
+
+<!-- task 3 -->
+
+<input type="number" placeholder="Enter year" id="inputYears">
+<button onclick="leapYearChecker()">Submit</button>
+<h3 id="leapResult"></h3>
+
+<!-- task 4 -->
+
+<input type="number" placeholder="Enter number" id="inputInteger1">
+<input type="number" placeholder="Enter number" id="inputInteger2">
+<input type="number" placeholder="Enter number" id="inputInteger3">
+
+<button onclick="largestInteger()">Submit</button>
+
+<h3 id="largestIntegerResult"></h3>
+
+<!-- task 5 -->
+
+<input type="number" placeholder="Enter age" id="input1Age">
+<input type="number" placeholder="Enter price" id="inputPrice">
+<button onclick="withdrawalEligibility()">Submit</button>
+<h3 id="withdrawalResult"></h3>
+
+<!-- task 6 -->
+
+<input type="number" placeholder="Enter side 1" id="inputSide1">
+<input type="number" placeholder="Enter side 2" id="inputSide2">
+<input type="number" placeholder="Enter side 3" id="inputSide3">
+
+<button onclick="checkTriangle()">Submit</button>
+<h3 id="triangleResult"></h3>
+
+<!-- task 7 -->
+
+<input type="number" placeholder="Enter num 1" id="inputNum1">
+<input type="number" placeholder="Enter num 2" id="inputNum2">
+<input type="number" placeholder="Enter num 3" id="inputNum3">
+
+<button onclick="ascendingOrder()">Submit</button>
+<h3 id="ascendingResult"></h3>
+
+<!-- task 8 -->
+
+<input type="number" placeholder="Enter side a" id="inputSideA">
+<input type="number" placeholder="Enter side b" id="inputSideB">
+<input type="number" placeholder="Enter side c" id="inputSideC">
+
+<button onclick="triangleCheck()">Submit</button>
+<h3 id="angleResult"></h3>
+
+<!-- task 9 -->
+
+
+
+
+<script>
+
+// task 1
+// Q1. Odd or Even & Weird Check
+// Check if the number is “Weird” or “Not Weird”.
+// � Conditions:
+// ●​Odd → Weird​
+// ●​Even and 2–5 → Not Weird​
+// ●​Even and 6–20 → Weird​
+// ●​Even and >20 → Not Weird
+
+
+function checkWeird() {
+
+    var number = Number(document.getElementById("inputNumber").value);
+
+    if (number % 2 != 0) {
+        document.getElementById("weirdResult").innerHTML = "Weird";
+    }
+    else if (number >= 2 && number <= 5) {
+        document.getElementById("weirdResult").innerHTML = "Not Weird";
+    }
+    else if (number >= 6 && number <= 20) {
+        document.getElementById("weirdResult").innerHTML = "Weird";
+    }
+    else if (number > 20) {
+        document.getElementById("weirdResult").innerHTML = "Not Weird";
+    }
+}
+
+
+// task 2
+// Q2. Grade Checker
+// Assign grades based on marks.
+// � Conditions:
+// ●​90–100: A​
+// ●​75–89: B​
+// ●​60–74: C​
+// ●​40–59: D​
+// ●​<40: F
+
+
+function gradeChecker(){
+
+    var marks = Number(document.getElementById("inputMarks").value);
+    
+    if (marks>=90 && marks<=100 ){
+
+     document.getElementById("gradeResult").innerHTML = "Grade A";
+
+    }
+
+   else if (marks>=75 && marks<=89 ){
+
+     document.getElementById("gradeResult").innerHTML = "Grade B";
+     
+    }
+
+    else if (marks>=60 && marks<=74 ){
+
+     document.getElementById("gradeResult").innerHTML = "Grade C";
+     
+    }
+
+    else if (marks>=40 && marks<=59 ){
+
+     document.getElementById("gradeResult").innerHTML = "Grade D";
+     
+    }
+
+else if (marks<40 ){
+
+     document.getElementById("gradeResult").innerHTML = "Fail";
+     
+    }
+
+    }
+
+// task 3
+// Q3. Leap Year Checker
+// Given a year, determine whether it is a leap year.
+// ●​A year is a leap year if it is divisible by 4​
+// ●​But not a leap year if it is divisible by 100, unless also divisible by 400
+// ●​(year % 4 == 0 and year % 100 != 0) or (year % 400 == 0):
+
+
+function leapYearChecker() {
+
+    var year = Number(document.getElementById("inputYears").value);
+
+    if (isNaN(year) || year <= 0) {
+        document.getElementById("leapResult").innerHTML =
+            "Please enter a valid year";
+    }
+    else if ((year % 4 == 0 && year % 100 != 0) || year % 400 == 0) {
+        document.getElementById("leapResult").innerHTML = "Leap Year";
+    }
+    else {
+        document.getElementById("leapResult").innerHTML = "Not a Leap Year";
+    }
+}
+
+
+// task 4
+
+// Q4. Maximum of Three
+// Take three integers as input and print the largest.
+
+
+function largestInteger() {
+
+    var integer1 = Number(document.getElementById("inputInteger1").value);
+    var integer2 = Number(document.getElementById("inputInteger2").value);
+    var integer3 = Number(document.getElementById("inputInteger3").value);
+
+    if (integer1 >= integer2 && integer1 >= integer3) {
+        document.getElementById("largestIntegerResult").innerHTML =
+            "Largest number is: " + integer1;
+    }
+    else if (integer2 >= integer1 && integer2 >= integer3) {
+        document.getElementById("largestIntegerResult").innerHTML =
+            "Largest number is: " + integer2;
+    }
+    else {
+        document.getElementById("largestIntegerResult").innerHTML =
+            "Largest number is: " + integer3;
+    }
+}
+
+
+// task 5
+
+// Q5. ATM Withdrawal Eligibility
+// Given age and account balance, print whether a person is eligible to withdraw:
+// ●​Age must be 18 or above​
+// ●​Balance must be more than ₹1000
+// Sample Input
+// Age: 21
+// Balance: 5000
+// Sample Output
+// Eligible for Withdrawal
+
+function withdrawalEligibility() {
+
+    var age1 = Number(document.getElementById("input1Age").value);
+    var balancePrice = Number(document.getElementById("inputPrice").value);
+
+    if (age1 >= 18 && balancePrice >= 1000) {
+        document.getElementById("withdrawalResult").innerHTML =
+            "Eligible for Withdrawal";
+    }
+    else {
+        document.getElementById("withdrawalResult").innerHTML =
+            "You are not Eligible for Withdrawal";
+    }
+}
+
+
+// task 6
+// Q6. Triangle Type Checker
+// Take three sides and determine the type of triangle:
+// ●​All equal → Equilateral​
+// ●​Two equal → Isosceles​
+// ●​All different → Scalene
+
+
+function checkTriangle(){
+
+var side1=Number(document.getElementById("inputSide1").value);
+var side2=Number(document.getElementById("inputSide2").value);
+var side3=Number(document.getElementById("inputSide3").value);
+
+ if (side1 <= 0 || side2 <= 0 || side3 <= 0) {
+        document.getElementById("triangleResult").innerHTML =
+            "Please enter valid side lengths";
+    }
+    else if (
+        side1 + side2 <= side3 ||
+        side2 + side3 <= side1 ||
+        side1 + side3 <= side2
+    ) {
+        document.getElementById("triangleResult").innerHTML =
+            "Not a valid triangle";
+    }
+
+else if( side1===side2 &&  side2===side3 ){
+
+document.getElementById("triangleResult").innerHTML ="Equilateral​"
+
+}
+
+else if( side1===side2 ||  side2===side3 || side1===side3 ){
+
+document.getElementById("triangleResult").innerHTML ="Isosceles​"
+
+}
+
+else{
+
+    document.getElementById("triangleResult").innerHTML ="Scalene​"
+
+}
+
+}
+
+// task 7
+
+// Q7. Arrange Three Numbers in Ascending Order (Using Nested If)
+// � Problem Statement:
+// Write a Python program that takes three integers as input and prints them in
+// ascending order, using only nested if statements ​
+// Input: 12 5 9
+// Output: 5 9 12
+
+
+function ascendingOrder() {
+
+    var num1 = Number(document.getElementById("inputNum1").value);
+    var num2 = Number(document.getElementById("inputNum2").value);
+    var num3 = Number(document.getElementById("inputNum3").value);
+
+    if (num1 <= num2 && num1 <= num3) {
+
+        if (num2 <= num3) {
+            document.getElementById("ascendingResult").innerHTML = num1 + ", " + num2 + ", " + num3;
+        } else {
+            document.getElementById("ascendingResult").innerHTML = num1 + ", " + num3 + ", " + num2;
+        }
+    }
+
+    else if (num2 <= num1 && num2 <= num3) {
+
+        if (num1 <= num3) {
+            document.getElementById("ascendingResult").innerHTML = num2 + ", " + num1 + ", " + num3;
+        } else {
+            document.getElementById("ascendingResult").innerHTML = num2 + ", " + num3 + ", " + num1;
+        }
+    }
+
+    else {
+
+        if (num1 <= num2) {
+            document.getElementById("ascendingResult").innerHTML = num3 + ", " + num1 + ", " + num2;
+        } else {
+            document.getElementById("ascendingResult").innerHTML = num3 + ", " + num2 + ", " + num1;
+        }
+    }
+}
+
+// task 8
+// Q8 Check Whether a Triangle is Valid
+// Given 3 sides of a triangle, write a program to check whether a triangle is
+// valid using the triangle inequality rule.
+// Hint: A triangle is valid if a + b > c and a + c > b and b + c > a
+
+function triangleCheck() {
+
+    var a = Number(document.getElementById("inputSideA").value);
+    var b = Number(document.getElementById("inputSideB").value);
+    var c = Number(document.getElementById("inputSideC").value);
+
+    if (a <= 0 || b <= 0 || c <= 0) {
+        document.getElementById("angleResult").innerHTML ="Please enter valid sides";
+    }
+    else if (a + b > c && a + c > b && b + c > a) {
+        document.getElementById("angleResult").innerHTML ="Triangle is valid";
+    }
+    else {
+        document.getElementById("angleResult").innerHTML ="Triangle is not valid";
+    }
+}
+
+
+// TASK 9
+
+function arithmetics(){
+
+    var a = Number(prompt("Enter a"));
+    var b = Number(prompt("Enter b"));
+    var c = Number(prompt("Enter c"));
+
+    var d = b*b - 4*a*c;
+
+    if (d > 0) {
+
+        var x1 = (-b + Math.sqrt(d)) / (2*a);
+        var x2 = (-b - Math.sqrt(d)) / (2*a);
+
+        document.write("Two real roots:<br>");
+        document.write("x1 = " + x1 + "<br>");
+        document.write("x2 = " + x2 + "<br>");
+
+    }
+    else if (d == 0) {
+
+        var x = -b / (2*a);
+        document.write("Equal roots:<br>");
+        document.write("x = " + x);
+
+    }
+    else {
+
+        document.write("No real solutions");
+    }
+}
+
+
+
+
+</script>
+
+
+
+</body>
+</html>

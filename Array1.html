@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Array </title>
+</head>
+<body>
+    
+<script>
+
+// task 1
+// 1. Task: Write a Python program to sum of all element of list
+// [10,20,30,40,50].
+
+
+var array=[10,20,30,40,50];
+ var sum=0;
+
+for (var i=0; i<array.length; i++ ) {
+   
+    console.log(array[i]);
+     
+     sum=sum+array[i];
+     
+    }
+
+console.log("the sum is "+ sum );
+
+// task 2
+// 2. Task: Write a Python program to display odd
+// number element of list [10,23,11,12,33,44,2,5,6].
+
+var arrayElement=[10,23,11,12,33,44,2,5,6];
+ var z=[];
+
+for(var a of arrayElement ){
+
+    if(a%2!==0 ){
+
+    z.push(a);
+
+    }
+}
+console.log("odd array ", z);
+
+// task 3
+// 3. Task: Write a Python program to count all odd and even
+// number of list [10,23,11,12,33,44,2,5,6].
+
+var array3=[10,23,11,12,33,44,2,5,6];
+
+var odd=[]
+var even=[]
+
+for( var b of array3  ){
+
+    if(b%2!==0 ){
+
+    odd.push(b)
+      
+    }
+
+    else if(b%2==0 ) {
+
+        even.push(b)
+
+    }
+
+}
+
+console.log("Odd numbers:", odd, "Total =", odd.length);
+console.log("Even numbers:", even, "Total =", even.length);
+
+// Task 4
+// 4. Task: Write a Python program to interchanges the first
+// and last elements in a list [10,23,11,12,33,44,2,5,6].
+
+var array4=[10,23,11,12,33,44,2,5,6];
+var lastindex=array4.length -1;
+console.log(lastindex);
+
+var firstDigit=array4[0]
+console.log(firstDigit);
+
+array4[0]=array4[lastindex]
+console.log(array4)
+array4[lastindex]=firstDigit;
+console.log(array4);
+
+
+// 5. Task: Write a Python program to duplicate all the items in a list.
+// li=[1,2,3]
+// res=[1,2,3, 1,2,3, 1,2,3]
+
+var li=[1,2,3];
+var newArray=li.concat(li, li);
+
+console.log(newArray);
+
+
+// 6. Task: Find the Smallest Element from the list
+// [10,23,11,12,33,44,2,5,6].
+
+var array6=[10,23,11,12,33,44,2,5,6];
+
+var n=array6.length;
+
+console.log(n);
+
+var min=array6[0];
+for(var e=1; e<array6.length; e++ ){
+
+    if(min>array6[e] ){
+
+        min=array6[e];
+    }
+}
+
+console.log( "Smallest number is =" + min);
+
+// console.log(Math.min(...array6));
+
+// task 7
+// 7. Task: Find the Greatest Element from the list
+// [89,23,24,2,55,54,64].
+
+var array7= [89,23,24,2,55,54,64];
+
+var Greatest=array7[0];
+
+for (f=1;f<array7.length; f++  ){
+
+    if (Greatest<array7[f] ){
+
+        Greatest=array7[f];
+    }
+}
+console.log( "Greatest number is =" + Greatest );
+
+
+// 8. Task: Find the Repetitive Element from the list
+// [1,2,3,4,56,1,22,23,33,23,56].
+
+var array8=[1,2,3,4,56,1,22,23,33,23,56];
+
+var result8=array8.filter( (value, index, array8)=>{
+
+return array8.indexOf(value)!=index;
+
+} )
+
+console.log(result8);
+
+// 9. Task: Find the all odd element form list and remove them from the list.
+
+// var array9=[1,2,3,4,56,1,22,23,33,23,56];
+// var newArray9= [ ];
+// for (var j=0; j<array9.length; j++){
+// if (array9[j] % 2=== 0) {
+//    newArray9.push(array9[j]);
+// }
+// } 
+// console.log("odd element removed form list = " + newArray9);
+
+var a=[1,2,3,4,56,1,22,23,33,23,56];
+    
+var odd=[];
+for(var i of a){
+
+    if (i%2!=0){
+
+        odd.push(i)
+    }
+}
+
+console.log(odd);
+
+for (var k of odd){
+
+    var i=a.indexOf(k);
+
+    a.splice(i,1);
+}
+
+console.log(a);
+
+
+// 10. Task: Find the Non-Repetitive Element from the list
+// [1,2,3,4,56,1,22,23,33,23,56].
+
+var array10=[1,2,3,4,56,1,22,23,33,23,56];
+
+var newArray10= new Set(array10);
+
+console.log(newArray10);
+
+
+// 11. Task: Find the Second Greatest Element from the list [89,23,24,2,55,54,64].
+
+var array11=[89,23,24,2,55,54,64, 58];
+
+var newArray11=array11.sort((a,b) => a-b );
+
+var secondGreatest=newArray11[newArray11.length-2]
+
+console.log(newArray11);
+console.log( "second Greatest= " + secondGreatest );
+
+
+// 12. Task: Reverse the list [1,2,3,4,56,1,22,23,33,23,56].
+
+var array12=[1,2,3,4,56,1,22,23,33,23,56];
+
+console.log(array12);
+console.log(array12.reverse());
+
+
+// 13. Task: Arrange the list [1,2,3,4,56,1,22,23,33,23,56] into ascending order.
+
+var array13=[1,2,3,4,56,1,22,23,33,23,56];
+
+var newArray13=array13.sort((a,b) => a-b );
+
+console.log( "ascending order =" + newArray13 );
+
+
+// 14. Task: Arrange the list [1,2,3,4,56,1,22,23,33,23,56] into descending order.
+
+var array14=[1,2,3,4,56,1,22,23,33,23,56];
+
+var newArray14=array14.sort((a,b) => b-a );
+
+console.log( "descending order =" + newArray14 );
+
+// 15. Task: Write a Python program to print all the vowels
+// present in the given list of strings list ["Dreamer" , "infotech"].
+
+var list = ["Dreamer", "infotech"];
+
+var vowels=["a", "e", "i", "o", "u"];
+
+var result = [];
+
+for (var word of list) {
+    for (var letter of word.toLowerCase()) {
+        if (vowels.includes(letter)) {
+            result.push(letter);
+        }
+    }
+}
+
+console.log("Vowels are:", result);
+
+
+// 16. Task: Write a Python program to take input from the
+// user for a list of elements.
+// The user will input each element of the list one by one.
+// After receiving all the elements, create a list containing
+// these elements. Max element = 5
+
+var array16=[];
+var max=5;
+
+for (var n=1; n<=max; n++ ){ 
+
+var inputUser=Number(prompt("enter the number" + n));
+
+array16.push(inputUser);
+
+}
+
+console.log(array16);
+
+
+
+</script>
+
+</body>
+</html>

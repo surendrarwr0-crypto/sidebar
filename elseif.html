@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+
+
+<input type="number"  placeholder="Enter Marks" id="marks">
+
+<button onclick="gradechecker()">Check Grade </button>
+
+<p id="result">  </p>
+
+    <script>
+
+
+function gradechecker(){
+
+    var marks=Number(document.getElementById("marks").value);
+    if (marks>=90 && marks<=100){
+        
+        document.getElementById("result").innerHTML="Grade A"
+    }
+
+    else if (marks>=70 && marks<90){
+
+document.getElementById("result").innerHTML="Grade B"
+
+    }
+
+
+ else if (marks>=50 && marks<70){
+
+document.getElementById("result").innerHTML="Grade C"
+
+    }
+
+     else if (marks>=33 && marks<50 ){
+
+document.getElementById("result").innerHTML="Pass"
+
+    }
+
+ else {
+
+document.getElementById("result").innerHTML="Fail"
+
+    }
+
+
+}
+
+
+
+    </script>
+</body>
+</html>

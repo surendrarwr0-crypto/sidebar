@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+
+<input type="number"   placeholder=" enter a number "  id="num1">  
+<p id="result1">  </p>
+<button onclick="prime()" > check prime</button>  
+
+
+<script>
+
+function prime(){
+
+var num=Number(document.getElementById("num1").value)
+var indicator=false
+
+for( var i=2; i<num; i++ ){
+if(  num%i==0 ) {
+indicator=true
+break;
+}
+}
+if( indicator==true ){
+
+
+document.getElementById("result1").innerText=num+ " is not a prime number "
+
+}
+
+else{
+
+document.getElementById("result1").innerText=num+ " is a prime number "
+}
+
+}
+
+
+
+
+
+</script>
+
+</body>
+</html>

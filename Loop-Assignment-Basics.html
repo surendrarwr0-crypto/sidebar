@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loop Assignment – Basics</title>
+</head>
+<body>
+    
+
+
+<script>
+
+// task 8
+// 8.​Count and print the number of digits in a given number, take input in string.​
+// (Input: 12345 → Output: 5)​
+
+
+var stringNumber=Number(prompt("Enter the Number"));
+var count=0;
+
+while( stringNumber>0 ){
+
+    count=count+1
+
+    stringNumber=parseInt( stringNumber/10 )
+}
+
+console.log(count);
+
+// task 9
+// 9.​Reverse a given number using a loop, take input in string.​
+//  (Input: 1234 → Output: 4321)
+
+var inputNumber = prompt("Enter the Number"); 
+
+var reversed = "";
+var a = inputNumber.length - 1;
+
+while (a >= 0) {
+    reversed = reversed + inputNumber[a];
+    a--;
+}
+
+console.log("Reversed number: " + reversed);
+
+// task 10
+// 10.​Sum of Even Numbers (1–N)
+// Take n as input and print the sum of all even numbers from 1 to n using a loop and
+// if condition.
+
+function sumofEven(){ 
+
+    var num1 = Number(prompt("Enter the number"));
+    var sum = 0;
+
+    for (var i = 1; i <= num1; i++) {
+        if (i % 2 == 0) { 
+            sum = sum + i;
+        }
+    }
+
+    console.log("Sum of even numbers:", sum);
+}
+
+// task 11
+
+// 11. Even / Odd and Divisibility​
+//  Given an integer n, check:
+// ●​If n is even and divisible by 4, print "Even & Divisible by 4"​
+// ●​Else if n is even (but not divisible by 4), print "Even"​
+// ●​Else (odd), print "Odd"
+
+function checkDivisibility() {
+
+    var integerNum = Number(prompt("Enter the number"));
+
+    if (integerNum % 2 == 0 && integerNum % 4 == 0) {
+        console.log("Even & Divisible by 4");
+    }
+    else if (integerNum % 2 == 0 && integerNum % 4 !== 0) {
+        console.log("Even but not divisible by 4");
+    }
+    else {
+        console.log("Odd");
+    }
+}
+
+checkDivisibility();
+
+
+// task 12
+
+//  12. Tax Slab​
+//  Given an income amount income, compute tax based on slabs:
+// ●​Up to ₹2,50,000 → 0%​
+// ●​Next ₹2,50,001 to ₹5,00,000 → 5%​
+// ●​Next ₹5,00,001 to ₹10,00,000 → 20%​
+// ●​Above ₹10,00,000 → 30%​
+//  Use if-else to compute and print tax amount.
+
+function incomeTax(){
+
+    var incomeAmount=Number(prompt ("enter income amount"));
+
+ if (incomeAmount <= 250000){
+
+    var tax= incomeAmount*0;
+    
+
+document.write( tax + "<br>");
+}
+
+  else if( incomeAmount>(250000) && incomeAmount<=500000 ){
+
+   var tax2= incomeAmount*(5/100)
+
+document.write( tax2 + "<br>");
+
+}
+
+else if( incomeAmount>(500000) && incomeAmount<=1000000 ){
+
+   var tax3=incomeAmount*(20/100)
+
+document.write( tax3 + "<br>");
+
+}
+
+else if( incomeAmount>1000000 ){
+
+   var tax4=incomeAmount*(30/100)
+
+document.write( tax4 + "<br>");
+
+}
+
+}
+
+incomeTax();
+
+
+// task 13
+
+// 13. Restaurant Tip / Discount​
+//  Given a bill amount bill, and service rating rating (a string, e.g. "excellent", "good",
+// "average", "poor"):​
+// ●​If rating == "excellent", tip = 20%​
+// ●​If rating == "good", tip = 15%​
+// ●​If rating == "average", tip = 10%​
+// ●​Else (including "poor" or unknown), tip = 5%​
+//  Print total amount = bill + tip.
+
+
+function restaurantDiscount() {
+
+    var billAmount = Number(prompt("Enter the bill amount"));
+    var rating = prompt("Enter service rating").toLowerCase();
+    var tipPercent = 0;
+
+    if (rating === "excellent") {
+        tipPercent = 20;
+    }
+    else if (rating === "good") {
+        tipPercent = 15;
+    }
+    else if (rating === "average") {
+        tipPercent = 10;
+    }
+    else {
+        tipPercent = 5;
+    }
+
+    var restaurantTip = (billAmount * tipPercent) / 100;
+    var totalAmount = billAmount + restaurantTip;
+
+    console.log("Tip Amount: " + restaurantTip);
+    console.log("Total Amount: " + totalAmount);
+}
+
+restaurantDiscount();
+
+
+
+</script>
+
+
+</body>
+</html>

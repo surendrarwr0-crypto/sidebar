@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+<input type="number" name=""  placeholder="Item Quantity" id="input1"  >
+<input type="number" name=""  placeholder="item price" id="input2" >
+<button onclick="discountPrice()">Submit </button>
+
+<p id="showPrice"></p>
+
+<script>
+
+function discountPrice(){
+        
+    var totalItem=Number(document.getElementById("input1").value);
+    var itemPrice=Number(document.getElementById("input2").value);
+    var showPrice = document.getElementById("showPrice");
+    
+    var total= totalItem*itemPrice;
+    console.log(total);
+    
+
+    if (totalItem <= 0 || itemPrice <= 0 || isNaN(totalItem) || isNaN(itemPrice)) {
+        showPrice.innerHTML = "Please enter valid quantity and price";
+        return;        
+    }
+    
+    else if(total >= 500){
+        
+    var discount=total*0.2;
+    console.log(discount);
+    var finalPrice= total-discount;
+    console.log(finalPrice);
+
+        showPrice.innerHTML = "20% discount. Total Price: ₹" + finalPrice;
+        
+    }
+ 
+    else if(total < 500) {
+
+        showPrice.innerHTML = "No discount. Total Price: ₹" + total;
+    }
+
+}
+
+
+
+
+
+
+
+
+
+
+</script>
+
+
+
+</body>
+</html>

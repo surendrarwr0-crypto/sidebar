@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>If else Assignment</title>
+
+</head>
+<body>
+
+    <!-- task 1 -->
+
+<input type="number" placeholder="Enter Amount" id="Amount">
+<button onclick="showBalance()">Submit</button>
+
+<p id="result"></p>
+
+<!-- task 2 -->
+
+<input type="number" placeholder="Enter car speed" id="speedinput">
+<button onclick="carMoving()">Check Speed</button>
+
+<p id="speedresult"></p>
+
+
+<!-- task 3 -->
+
+<input type="number" placeholder="Enter Student Number" id="studentsinput">
+<button onclick="classroomCapacity()">Check Capacity</button>
+
+<p id="StudentCapacity"></p>
+
+
+<!-- task 4 -->
+
+
+<input type="number" placeholder="Enter Shoes price" id="shoesPriceinput">
+<button onclick="WalletBalance()">Buy</button>
+
+<p id="balanceResult"></p>
+
+<!-- Task 5 -->
+
+<input type="number" id="enterData" placeholder="Enter used data">
+<button onclick="dataAvailable()">Check</button>
+
+<p id="dataShow"></p>
+
+
+<!-- Task 6 -->
+
+<input type="number" id="orderInput" placeholder="Enter Price">
+<button onclick=" shoppingOrder() ">Order</button>
+
+<p id="chargeShow"></p>
+
+
+<script>
+
+    // task 1
+//     1. .A bank account has balance = 850.
+// If balance is less than 1000, show warning message.
+// Otherwise, balance is sufficient.
+// Print "Low Balance" or "Sufficient Balance".
+
+
+function showBalance() {
+
+    var balance = Number(document.getElementById("Amount").value);
+    var result = document.getElementById("result"); 
+
+    if (isNaN(balance) || document.getElementById("Amount").value === "0") {
+        result.innerHTML = "Please enter an Amount";
+    }
+
+    else if (balance >= 1000) {
+        result.innerHTML = "Sufficient Balance";
+    }
+    else if (balance < 1000) {
+        result.innerHTML = "Low Balance";
+    }
+    else {
+        result.innerHTML = "Maintain your Balance";
+    }
+}
+
+
+// task 2
+// 2. A car is moving at speed = 68 km/hr.
+// If speed is more than 60, it is overspeeding.
+// Otherwise, it is safe.
+// Print "Over Speed" or "Safe Speed".
+
+
+function carMoving( ){
+
+    var carSpeed=Number( document.getElementById("speedinput").value );
+    var speedresult = document.getElementById("speedresult");
+    
+    if (isNaN(carSpeed) || document.getElementById("speedinput").value === "0") {
+        speedresult.innerHTML = "Please enter speed";
+    }
+
+   else if (carSpeed>60 ){
+
+      speedresult.innerHTML = "Over speeding";
+
+    }
+
+else if ( carSpeed<60 ){
+
+speedresult.innerHTML = "Safe Speed";
+
+}
+
+}
+
+// task 3
+
+// 3. A classroom has students = 40 and room capacity is capacity = 45.
+// If number of students is less than or equal to capacity, students can sit.
+// Otherwise, room is full.
+// Print "Can Enter" or "Room Full".
+
+
+function classroomCapacity(){
+
+var studentsNum=Number( document.getElementById("studentsinput").value );
+var StudentCapacity=document.getElementById("StudentCapacity");  //for results
+var capacity = 45;
+
+if (studentsNum === 0 ) {
+    StudentCapacity.innerHTML = "Please enter number of students";
+}
+
+else if ( studentsNum>=capacity ){
+
+StudentCapacity.innerHTML="Room Full";
+
+}
+
+else if( studentsNum<capacity){
+
+StudentCapacity.innerHTML="Can Enter";
+
+}
+
+else {
+
+StudentCapacity.innerHTML="classroom capacity Only 45 Student";
+
+}
+
+}
+
+
+// task 4
+// 4. Shopping Wallet Balance
+// You have wallet = 1500.​
+//  You buy shoes costing price = 1200.​
+//  First subtract price from wallet.​
+//  If remaining balance is less than 500, print "Low Balance", else print "Balance OK".
+
+ 
+ function WalletBalance(){
+
+    var  wallet = 1500;        
+    var shoesPrice=Number( document.getElementById("shoesPriceinput").value );
+    var balance=wallet-shoesPrice;   
+    var balanceResult=document.getElementById("balanceResult");  //for results
+
+    if (shoesPrice ==0) {
+    balanceResult.innerHTML = "Please enter shoes price";
+}
+
+else if ( balance<500){
+
+    balanceResult.innerHTML=" Low Balance" ;
+
+}
+
+else if ( balance>=500){
+
+ balanceResult.innerHTML=" Balance OK " ;
+
+}
+
+ }
+
+// task 5
+// 5. Mobile Data Usage
+// Daily data limit is limit = 2 GB.​
+//  User used used = 1.7 GB.​
+//  First calculate remaining data.​
+//  If remaining data is less than 0.5, print "Data Almost Over", else print "Data Available".
+
+
+function dataAvailable(){
+
+    var dataInput=Number (document.getElementById("enterData").value);
+    var dataLimit=2;
+    var dataBalance=dataLimit-dataInput;    
+    var dataShow=document.getElementById("dataShow");
+
+if (isNaN(dataInput) || document.getElementById("enterData").value === "0") {
+        dataShow.innerHTML = "Please enter data used";
+    }
+
+else if (  dataBalance<=0.5 ) {
+
+dataShow.innerHTML="Data Almost Over ";
+
+}
+
+else if ( dataBalance>0.5){
+
+    dataShow.innerHTML="Data Available";
+}
+
+
+}
+
+
+// task 6
+// 6. Online Order Free Delivery
+// Order amount is amount = 850.​
+//  Delivery charge is ₹50 if order is below ₹1000.​
+//  First add delivery charge if needed.​
+//  If final bill is 1000 or more, print "Free Delivery", else print "Delivery Charged".
+
+
+
+var deliveryCharge=50;
+var chargeShow=document.getElementById("chargeShow");
+
+function shoppingOrder(){ 
+
+    var orderCharge=Number (document.getElementById("orderInput").value);
+
+if (isNaN(orderCharge) || document.getElementById("orderInput").value === "0") {
+        chargeShow.innerHTML = "Please enter price";
+    }
+
+else if ( orderCharge>=1000 ) {
+
+chargeShow.innerHTML="Free Delivery";
+
+}
+
+else if( orderCharge<1000 ){
+
+chargeShow.innerHTML=" Item Price +  Delivery charge ₹50";
+
+}
+
+}
+
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+
+<script>
+
+// task 1. Task: Given a dictionary of words and their lengths, find
+// the word with the longest length.
+// word_lengths = {"apple": 5, "banana": 6, "cherry": 6, "date": 4}
+
+let wordLengths="apple banana cherry date"
+
+let words=wordLengths.split(" ");
+let x=0;
+let word=" ";
+
+for( let k of words ){
+if( k.length>x){
+
+    x=k.length;
+    word=k;
+}
+}
+console.log("word is", word, " and word Lengths is ", x  );
+
+
+// task 2
+// 2. Task: Create a dictionary representing a product catalog
+// with product names and their prices. Add a new product
+// and its price to the catalog.
+// product_catalog = {"ProductA": 10, "ProductB": 20, "ProductC": 30}
+
+let product_catalog={
+
+ProductA: 10,
+ProductB: 20,
+ProductC: 30,
+
+}
+
+product_catalog.ProductD=40;
+
+console.log(product_catalog);
+
+
+// 3. Task: Create a dictionary of your favorite movies and
+// their release years. Print the movies released before 2000.
+// favorite_movies = {"MovieA": 1995, "MovieB": 2005, "MovieC": 1987}
+
+let favorite_movies = {
+    TheGodfather : 1972,
+    JurassicPark : 1993,
+    ForrestGump : 1994,
+    Titanic : 1997,
+    TheMatrix : 1999, 
+    BatmanBegins: 2005,
+    HarryPotter: 2005,
+    TheGobletofFire: 2005,    
+}
+ 
+console.log("Movies released before 2000:");
+
+for( let movie in favorite_movies ){
+
+if( favorite_movies[movie]<2000 ){
+
+console.log(movie, "-", favorite_movies[movie]);
+
+}
+}
+
+
+// 4. Task: Create a dictionary representing a company's
+// sales data. Each key should be a month (e.g., "January")
+// and the value should be a dictionary with product names
+// as keys and their corresponding sales amounts. Calculate
+// the total sales for each product across all months.
+// sales_data = { "January": {"ProductA": 100, "ProductB": 200,
+// "ProductC": 150}, "February": {"ProductA": 120, "ProductB": 220,
+// "ProductC": 170} }
+
+let sales_data = { 
+
+    January: {
+        ProductA: 100, 
+        ProductB: 200,
+        ProductC: 150
+}, 
+
+February: {
+    ProductA: 120, 
+    ProductB: 220,
+    ProductC: 170
+}, 
+
+}
+console.log("total sales of all product");
+
+let result={};
+
+for (let month in sales_data ){
+
+for( let product in sales_data[month]  ){
+
+let sale=sales_data[month] [product];
+
+if( result[product] ){
+
+result[product]+=sale;
+
+}
+
+else {
+    result[product]=sale;
+}
+
+}
+
+}
+console.log(result);
+
+
+// task 5
+// 5. Task: Create two sets, one representing students who
+// passed an exam and another representing students who
+// passed a project. Find the students who passed both the
+// exam and the project.
+// exam_passed = {"Alice", "Bob", "Charlie", "David"} project_passed =
+// {"Charlie", "David", "Eve", "Frank"}
+
+
+
+
+
+
+
+// 6. Task: Write a Python script to generate and print a
+// dictionary that contains a number (between 1 and n) in the
+// form (x, x*x).
+// Sample Dictionary ( n = 5) :
+// Expected Output : {1: 1, 2: 4, 3: 9, 4: 16, 5: 25}
+
+
+let n=5;
+let result1={};
+
+for( let x=1; x<=n; x++ ){
+
+result1[x]=x*x;
+}
+
+console.log(result1);
+
+
+// 7. Task: Write a Python program to combine two dictionary
+// by adding values for common keys.
+// d1 = {'a': 100, 'b': 200, 'c':300}
+// d2 = {'a': 300, 'b': 200, 'd':400}
+// Sample output: Counter({'a': 400, 'b': 400, 'd': 400, 'c': 300})
+
+let combineDictionary ={ 
+
+ d1: {
+a: 100, 
+b: 200, 
+c:300
+
+},
+
+ d2: {
+    a: 300, 
+    b: 200, 
+    d:400,
+
+},
+
+}
+
+let result3={};
+
+for (let dictionary1 in combineDictionary ){
+
+for( let product1 in combineDictionary[dictionary1]  ){
+
+let newsale=combineDictionary[dictionary1] [product1];
+
+if( result3[product1] ){
+
+result3[product1]+=newsale;
+
+}
+
+else {
+    result3[product1]=newsale;
+}
+
+}
+
+}
+console.log(result3);
+
+
+
+
+
+// 8. Task: Write a Python program to create a dictionary
+// from a string.
+// Note: Track the count of the letters from the string.
+// Sample string : 'DreamerInfotech'
+// Expected output: {'D': 1, 'r': 2, 'e': 3, 'a': 1, 'm': 1, 'I': 1, 'n': 1, 'f': 1,’t’:1,’c’:1,’h’:1}
+
+
+let string = 'DreamerInfotech'
+
+let result8={};
+
+for( let letter of string){
+
+if( result8[letter] ){
+
+result8[letter] = result8[letter] + 1;
+
+}
+
+else{
+    result8[letter] = 1;
+}
+
+}
+
+console.log(result8);
+
+// 9
+
+let obj={
+
+name:"sai",
+age:27,
+phone:123456789,
+add:"123 noida",
+marks:[4, 8, 9, 47, 65 ]
+}
+
+document.write(obj.age);
+document.write(obj.name);
+document.write(obj.add);
+document.write(obj.phone , "<br>");
+document.write(obj.marks[1]);
+obj.name="Anuj"
+console.log(obj);
+obj.email="abc@gmail.com"
+console.log(obj);
+delete obj.add
+console.log(obj );
+
+
+let obj1={
+address:{
+    hno:45,
+    city:"Faridbad",
+    state:"Haryana",
+},
+firstName:"Anuj",
+lastNamwe:"Singh",
+
+fullname:function(){
+
+    return this.firstName+this.lastNamwe
+}
+}
+document.write(obj1.address.city + "<br>")
+
+console.log(obj1.fullname())
+
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+
+<input type="number"  placeholder="Enter the Number" id="input1">
+<button onclick="checkExit()">Submit </button>
+<p id="result"></p>
+
+
+    <script>
+
+// task 6
+// Write a program to check whether a given number is an Armstrong number using a
+// while loop.
+// Hint: An Armstrong number is a number that is equal to the sum of its digits raised to
+// the power of the number of digits.
+
+function armstrong(){
+
+var num = Number(prompt("Enter the number"));
+var sum = 0;
+var digits = 0;
+var temp = num;
+var countNum = num;
+
+while (countNum > 0) {
+    digits++;
+    countNum = parseInt(countNum / 10);
+}
+
+
+while (temp > 0) {
+    var digit = temp % 10;
+    sum = sum + Math.pow(digit, digits);
+    temp = parseInt(temp / 10);
+}
+
+if (sum === num) {
+    document.write(num + " is an Armstrong number");
+} else {
+    document.write(num + " is NOT an Armstrong number");
+}
+}
+
+armstrong();
+
+
+// task 7
+// 7.​Write a program to reverse a given number using a while loop.
+
+function reverseNumber() {
+
+    var num1 = Number(prompt("Enter a number"));
+    var reverse = 0;
+
+    while (num1 > 0) {
+        var digit2 = num1 % 10;        // last digit nikalo
+        reverse = reverse * 10 + digit2;
+        num1 = parseInt(num1 / 10);  // last digit hatao
+    }
+
+    document.write("Reversed number is: " + reverse);
+}
+
+reverseNumber();
+
+
+// task 8
+// 8.​Write a program that prints numbers from 1 to 50 but skips numbers divisible by both
+// 3 and 5 using a for loop and continue statement.
+
+function skipsNumbers(){
+      
+for (var i=1; i<=50; i++ ){
+
+    
+if(  i%3==0 && i%5==0 ){
+
+    continue
+
+}
+
+console.log(i)
+
+}
+}
+
+
+// task 9
+// 9.​Write a program to check if a given number is a palindrome using a single loop. Use
+// a while loop to reverse the number and compare it to the original.
+
+function checkPalindrome(){
+
+var givenNumber=Number( prompt(" enter the number ") );
+var originalNum = givenNumber;
+var reverseMe = 0;
+
+while(givenNumber>0  ){
+
+var lastDigit=givenNumber%10;
+reverseMe = reverseMe* 10 + lastDigit;
+        givenNumber = parseInt(givenNumber / 10);
+
+}
+
+if (originalNum === reverseMe) {
+        console.log("Palindrome number");
+
+    } 
+    
+    else {
+        console.log("Not a palindrome number");
+    }
+
+}
+checkPalindrome();
+
+// task 10
+// 10.​Write a program to find out if the given number is prime or not .
+
+function primeNumber(){
+
+    var numberPrime = Number(prompt("Enter the Number"));
+    var indicator = false;
+
+    for (var j = 2; j < numberPrime; j++) {
+
+        if (numberPrime % j == 0) {
+            indicator = true;
+            break;
+        }
+    }
+
+    if (indicator == true) {
+        console.log(numberPrime + " is not a prime number");
+    } else {
+        console.log(numberPrime + " is a prime number");
+    }
+}
+
+primeNumber();
+
+// New Questions
+// task 1
+// 1. Print numbers from 1 to 10 but stop if the number is 6.
+// Output: 1 2 3 4 5
+
+function checkBreakNumber(){
+
+var k=1
+
+for(k=1; k<=10; k++ ){
+
+if(  k==6 ){
+
+break
+}
+console.log(k);
+}
+}
+checkBreakNumber();
+
+// task 2
+// 2. Keep taking input from the user until they enter 'exit'.
+//  Hint: Use input() and break
+
+function takeInput() {
+
+    while (true) { 
+
+        var userInput = prompt("Enter something (type exit to stop)");
+
+        if (userInput === "exit") {
+            console.log("Program stopped");
+            break;
+        }
+
+        console.log("You entered: " + userInput);
+    }
+}
+
+takeInput();
+
+// task 3
+// 3. Find the first number between 1 and 100 that is divisible by 11 and 7.
+//  Output: 77​
+//  Hint: Use break after finding the number
+
+function findNumber(){ 
+
+var d=1
+var found = false;
+
+for( d=1; d<=100; d++ ){
+
+    if( d%11==0 && d%7==0 ){
+
+        break
+    }
+}
+
+console.log(d);
+
+if (!found) {
+        console.log("No number found");
+    }
+
+}
+
+findNumber();
+
+// task 4
+
+// 4. Password Authentication (While + Condition + Break)
+// Keep asking the user to enter the password until they enter the correct one.​
+//  Correct Password: "open123"​
+//  Hint: use while True + input() + if condition and break
+
+function  passwordAuthentication(){
+
+var password;
+
+while( true){
+    password=prompt(" Enter password ");
+
+if( password==="open123"){
+
+console.log("true");
+break;
+
+}
+ console.log("You entered: " + password);
+}
+}
+
+// task 5
+// 5. Print only first 5 even numbers divisible by 3 (Break + For Loop)
+// Output: 6 12 18 24 30​
+//  Hint: Use counter and break when 5 numbers are printed.
+
+function findfirst5Even() {
+
+    var count = 0;
+
+    for (var e = 1; e <= 100; e++) {
+
+        if (e % 2 === 0 && e % 3 === 0) {
+            console.log(e);
+            count++;
+        }
+
+        if (count === 5) {
+            break;
+        }
+    }
+}
+
+findfirst5Even();
+
+// task 6
+// 6. Quadrant Finder
+// Given coordinates (x, y), determine in which quadrant the point lies:
+// ●​Quadrant I → x > 0 and y > 0​
+// ●​Quadrant II → x < 0 and y > 0​
+// ●​Quadrant III → x < 0 and y < 0​
+// ●​Quadrant IV → x > 0 and y < 0​
+// ●​On axis → if x == 0 or y == 0​
+
+function quadrantFinder(){
+
+    var x = Number(prompt("Enter X value"));
+    var y = Number(prompt("Enter Y value"));
+
+    if (x > 0 && y > 0) {
+        console.log("Quadrant I (right-up)");
+    }
+    else if (x < 0 && y > 0) {
+        console.log("Quadrant II (left-up)");
+    }
+    else if (x < 0 && y < 0) {
+        console.log("Quadrant III (left-down)");
+    }
+    else if (x > 0 && y < 0) {
+        console.log("Quadrant IV (right-down)");
+    }
+    else {
+        console.log("Point is on Axis");
+    }
+}
+
+quadrantFinder();
+
+// task 7
+
+// 7. Income Tax Calculator (Progressive Slab Based)
+// Given annual income, calculate tax as per the slabs:
+// ●​₹0–₹2.5L → No tax​
+// ●​₹2.5L–₹5L → 5%​
+// ●​₹5L–₹10L → 20%​
+// ●​₹10L → 30%​
+//  (Slabs are cumulative)
+   
+function incomeTaxCalculator(){
+
+    var annualincome = Number(prompt("Enter annual income"));
+    var tax = 0;
+
+    if (annualincome <= 250000) {
+        tax = 0;
+    }
+    else if (annualincome <= 500000  && annualincome > 250000) {
+        tax = annualincome * 0.05;
+    }
+    else if (annualincome <= 1000000 && annualincome > 500000) {
+        tax = annualincome * 0.20;
+    }
+    else {
+        tax = annualincome * 0.30;
+    }
+
+    console.log("Tax amount is: " + tax);
+}
+
+incomeTaxCalculator();
+  
+// task 8
+
+// 8. Write a ticketing program that calculates price based on
+// age:
+// ●​Age ≤ 5 → Free​
+// ●​Age 6–17 → ₹100​
+// ●​Age 18–59 → ₹200​
+// ●​Age 60+ → ₹50​
+//  Also check for invalid age (<0).
+
+function ticketingProgram(){
+    var age=Number(prompt("Enter age"));
+if (age<=5 ){
+console.log( "ticket free")
+}
+
+else if( age>=6 && age<=17 ){
+console.log( "ticket fee 100")
+}
+
+else if( age>=18 && age<=59){
+console.log( "ticket fee 200")
+}
+
+else if( age>=60 ){
+console.log( "ticket fee 50")
+}
+
+else{
+console.log("invalid age");
+}
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+    </script>
+</body>
+</html>

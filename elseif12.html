@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>else if question</title>
+</head>
+<body>
+    
+<!-- task 1 -->
+
+<input type="number"   placeholder="Enter Salary "  id="salaryInput">
+<input type="number"   placeholder="Enter Years "  id="yearInput">
+<button onclick="employeeBonus()">  Submit  </button>
+<h3 id="bonusResult">  </h3>
+
+<!-- task 2 -->
+
+<input type="number"   placeholder="Enter Number 1"  id="inputNum1">
+<input type="number"   placeholder="Enter Number 2"  id="inputNum2">
+<input type="text"   placeholder="Enter operator (+ - * /)"  id="inputOperators">
+
+<button onclick="Operation()">  Submit  </button>
+<h3 id="OperationResult">  </h3>
+
+<!-- task 3 -->
+
+<input type="number"   placeholder="Enter Days "  id="daysInput">
+<button onclick="libraryCharge()">  Submit  </button>
+<h3 id="chargeResult">  </h3>
+
+<!-- task 4 -->
+
+<input type="number"   placeholder="Enter English marks "  id="inputEng">
+<input type="number"   placeholder="Enter math marks "  id="inputMath">
+<input type="number"   placeholder="Enter science marks "  id="inputScience">
+<input type="number"   placeholder="Enter social science mark "  id="inputSocial">
+
+<button onclick="streamAllotted()"> Submit</button>
+<h3 id="streamResult">  </h3>
+
+<!-- task 5 -->
+
+<input type="number"   placeholder="Enter Kilometres "  id="inputKilometres">
+<button onclick="bill()">  Submit  </button>
+<h3 id="billResult">  </h3>
+
+
+<!-- task 6 -->
+
+<input type="number"   placeholder="Enter weight (kg)"  id="inputWeight">
+<input type="number"   placeholder="Enter height (cm)"  id="inputHeight">
+<button onclick="bodyMass()">  Submit  </button>
+<h3 id="bodyMassResult">  </h3>
+
+
+<!-- task 7 -->
+
+<input type="number"   placeholder="Enter days"  id="inputdays">
+<input type="number"   placeholder="Enter age"  id="inputage">
+<input type="text" placeholder="Enter Gender (M/F)" id="inputgender">
+<button onclick="wages()">  Submit  </button>
+<h3 id="wagesResult">  </h3>
+
+<!-- task 8 -->
+
+<input type="number"   placeholder="Enter percentage"  id="inputPercentage">
+<button onclick="eligibleExam()">  Submit  </button>
+<h3 id="examResult">  </h3>
+
+
+
+
+
+
+<script>
+
+// task 1
+
+// 1. A company decided to give bonus to employee according to
+// following criteria:
+// Time period of Service Bonus
+// More than 10 years 10%
+// >=6 and <=10 8%
+// Less than 6 years 5%
+// Ask user for their salary and years of service and print the net bonus amount.
+
+
+
+function employeeBonus(){
+
+var salary=Number(document.getElementById("salaryInput").value );
+var serviceYear=Number(document.getElementById("yearInput").value );
+
+if (salary === 0 || serviceYear === 0) {
+    document.getElementById("bonusResult").innerHTML =
+    "⚠ Please enter salary and service years";
+    return;
+}
+
+   else if( serviceYear>=10  ){
+   
+     var bonus=salary+ (salary*(10/100))
+
+    document.getElementById("bonusResult").innerHTML=bonus
+
+    }
+
+else if( serviceYear<=10 && serviceYear>=6 ){
+
+ var bonus=salary+ (salary*(8/100))
+
+    document.getElementById("bonusResult").innerHTML=bonus
+
+}
+
+else if( serviceYear<6){
+
+ var bonus=salary+ (salary*(6/100))
+
+    document.getElementById("bonusResult").innerHTML=bonus
+
+}
+
+else {
+
+    document.getElementById("bonusResult").innerHTML="0"
+}
+
+}
+
+// task 2
+
+// 2. Write a program to accept two numbers and mathematical operators and
+// perform operations accordingly.
+// Operator : +,-,*,/
+// Like:
+// Enter First Number: 7
+// Enter Second Number: 9
+// Enter operator : +
+// Your Answer is: 16
+
+
+function Operation(){
+
+var inputNumber1=Number(document.getElementById("inputNum1").value );
+var inputNumber2=Number(document.getElementById("inputNum2").value );
+var inputSign = document.getElementById("inputOperators").value;
+
+if( inputSign=="+"){
+
+    var sum=inputNumber1+inputNumber2
+
+document.getElementById("OperationResult").innerHTML=sum;
+
+}
+
+else if( inputSign=="*" ){
+
+ var multiply=inputNumber1*inputNumber2
+
+document.getElementById("OperationResult").innerHTML=multiply;
+
+}
+
+
+else if( inputSign=="-" ){
+
+ var minus=inputNumber1-inputNumber2
+
+document.getElementById("OperationResult").innerHTML=minus;
+
+}
+
+else if( inputSign=="/" ){
+
+ var divide=inputNumber1/inputNumber2
+
+document.getElementById("OperationResult").innerHTML=divide;
+
+}
+
+else {
+        document.getElementById("OperationResult").innerHTML =
+            "❌ Invalid Operator";
+    }
+
+}
+
+
+// task 3
+
+// 3. Accept the number of days from the user and calculate the charge for library
+// according to following:
+// Till five days: Rs 2/day.
+// Six to ten days: Rs 3/day.
+// 11 to 15 days : Rs 4/day
+// After 15 days: Rs 5/day
+
+function libraryCharge(){
+
+var days=Number(document.getElementById("daysInput").value);
+var price=0
+
+if( days<=5){
+
+    document.getElementById("chargeResult").innerHTML=days*2;
+}
+
+else if( days>=6 && days<=10){
+
+document.getElementById("chargeResult").innerHTML=days*3;
+
+}
+
+else if( days>=11 && days<=15){
+
+document.getElementById("chargeResult").innerHTML=days*4;
+
+}
+
+else if( days>15){
+
+document.getElementById("chargeResult").innerHTML=days*5;
+
+}
+
+}
+
+// task 4
+
+// 4. Accept the marks of English, Math and Science, Social Studies Subject and
+// display the stream allotted according to following
+// All Subjects more than 80 marks – Science Stream
+// English >80 and Math, Science above 50 – Commerce Stream
+// English > 80 and Social studies > 80 – Humanities
+
+
+function streamAllotted(){
+
+    var englishMark=Number(document.getElementById("inputEng").value);
+    var mathMark=Number(document.getElementById("inputMath").value);
+    var scienceMark=Number(document.getElementById("inputScience").value);
+    var socialMark=Number(document.getElementById("inputSocial").value);
+
+if ( englishMark>=80 && mathMark>=80 && scienceMark>=80 && socialMark>=80 ){
+
+document.getElementById("streamResult").innerHTML="Science Stream "
+
+}
+
+else if ( englishMark>=80 && mathMark>=80 && scienceMark>=50 && socialMark>=50 ){
+
+document.getElementById("streamResult").innerHTML="Commerce Stream"
+
+}
+
+else if ( englishMark>=80 && mathMark>=33 && scienceMark>=33 && socialMark>=80 ){
+
+document.getElementById("streamResult").innerHTML="Humanities"
+
+}
+
+else {
+
+    document.getElementById("streamResult").innerHTML="No any stream allotted"
+
+}
+
+}
+
+// task 5
+// 5. Accept the kilometres covered and calculate the bill according to the
+// following criteria:
+// First 10 Km Rs11/km
+// Next 90Km Rs 10/km
+// After that Rs9/km
+
+function bill(){
+
+var kilometres=Number(document.getElementById("inputKilometres").value );
+
+if(kilometres<=10 ){
+
+    document.getElementById("billResult").innerHTML=kilometres*11;
+}
+
+else if(kilometres>10 && kilometres<=90 ){
+
+    document.getElementById("billResult").innerHTML=kilometres*10;
+
+}
+
+else if(kilometres>90 ){
+
+    document.getElementById("billResult").innerHTML=kilometres*9;
+
+}
+
+}
+
+// task 6
+
+// 7. .Write a program that interprets the Body Mass Index (BMI) based on a user’s
+// weight and height.​
+// It should tell them the interpretation of their BMI based on the BMI value.​
+// • Under 18.5 they are underweight​
+// • Over 18.5 but below 25 they have a normal weight​
+// • Over 25 but below 30 they are slightly overweight​
+// • Over 30 but below 35 they are obese​
+// • Above 35 they are clinically obese.
+// The BMI is calculated by dividing a person’s weight (in kg) by the square of
+// their height (in m) .
+// Take height and weight from the user.
+
+
+function bodyMass(){
+
+var weight=Number(document.getElementById("inputWeight").value); 
+var height=Number(document.getElementById("inputHeight").value);
+
+ // Convert cm to meter
+    height = height / 100;
+    var bmi = weight / (height * height);
+    bmi = bmi.toFixed(2); // 2 decimal places
+
+if (weight <= 0 || height <= 0) {
+        document.getElementById("bodyMassResult").innerHTML="Please enter valid weight and height"
+        return;
+    }
+
+    
+else if ( bmi<18.5 ){
+    
+document.getElementById("bodyMassResult").innerHTML="underweight"
+
+}
+
+else if(bmi>=18.5 &&   bmi<25 ) {
+document.getElementById("bodyMassResult").innerHTML="normal weight"
+
+}
+
+else if(bmi>=25 &&   bmi<30 ) {
+document.getElementById("bodyMassResult").innerHTML="slightly overweight"
+
+}
+
+else if(bmi>=30 &&   bmi<35 ) {
+document.getElementById("bodyMassResult").innerHTML="obese"
+
+}
+
+else if(bmi>35) {
+document.getElementById("bodyMassResult").innerHTML="clinically obese"
+
+}
+
+} 
+
+// task 7
+
+// 6. Accept the age, sex ('M', 'F'), number of days and display the wages
+// accordingly
+//  Age Sex Wage/day
+// >=18 and <30 M 700
+//  F 750
+// >=30 and <=40 M 800
+//  F 850
+// If age does not fall in any range then display the following message: "Enter appropriate age"
+
+    var days = Number(document.getElementById("inputdays").value);
+    var age = Number(document.getElementById("inputage").value);
+    var gender=document.getElementById("inputgender").value;
+
+function wages() {
+
+    var days = Number(document.getElementById("inputdays").value);
+    var age = Number(document.getElementById("inputage").value);
+    var gender = document.getElementById("inputgender").value;
+
+    if (age >= 18 && age < 30 && (gender == "M" || gender == "m")) {
+        document.getElementById("wagesResult").innerHTML = days * 700;
+    } 
+    else if (age >= 18 && age < 30 && (gender == "F" || gender == "f")) {
+        document.getElementById("wagesResult").innerHTML = days * 750;
+    } 
+    else if (age >= 30 && age <= 40 && (gender == "M" || gender == "m")) {
+        document.getElementById("wagesResult").innerHTML = days * 800;
+    } 
+    else if (age >= 30 && age <= 40 && (gender == "F" || gender == "f")) {
+        document.getElementById("wagesResult").innerHTML = days * 850;
+    } 
+    else {
+        document.getElementById("wagesResult").innerHTML = "Enter appropriate age";
+    }
+}
+
+
+
+// question-
+
+// write a program to find out the student is eligible for mains exam and JEE if student score more than 75% 
+// he has eligible for mains exam.
+// if student score more than 90% he is eligible for JEEE advance exam.
+
+function eligibleExam() {
+
+    var percentage = Number(document.getElementById("inputPercentage").value);
+
+    if (percentage > 90) {
+        document.getElementById("examResult").innerHTML = "Eligible for JEE Advanced Exam";
+    }
+    else if (percentage > 75) {
+        document.getElementById("examResult").innerHTML = "Eligible for JEE Mains Exam";
+    }
+    else {
+        document.getElementById("examResult").innerHTML = "Not eligible for any exam";
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+</script>
+
+</body>
+</html>
